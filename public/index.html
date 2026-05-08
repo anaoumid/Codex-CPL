@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Golf PDF Score Scanner</title>
+    <link rel="stylesheet" href="/public/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="PDF scanner controls">
+        <div>
+          <h1>Golf PDF Score Scanner</h1>
+          <p>Select a PDF with golfer names, scores, teams, and gender.</p>
+        </div>
+        <label class="file-picker">
+          <input id="pdfFile" type="file" accept="application/pdf">
+          <span>Choose PDF</span>
+        </label>
+      </section>
+
+      <section class="controls" aria-label="Ranking controls">
+        <label>
+          Best score
+          <select id="scoreDirection">
+            <option value="highest">Highest score wins</option>
+            <option value="lowest">Lowest score wins</option>
+          </select>
+        </label>
+        <div id="status" role="status">No file selected.</div>
+      </section>
+
+      <section class="leaderboards" aria-label="Leaderboards">
+        <article>
+          <h2>Top 5 Male Scores</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Golfer</th>
+                <th>Score</th>
+                <th>Team</th>
+              </tr>
+            </thead>
+            <tbody id="maleRows"></tbody>
+          </table>
+        </article>
+        <article>
+          <h2>Top 5 Female Scores</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Golfer</th>
+                <th>Score</th>
+                <th>Team</th>
+              </tr>
+            </thead>
+            <tbody id="femaleRows"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="review" aria-label="Extracted rows">
+        <h2>Extracted Rows</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Golfer</th>
+              <th>Score</th>
+              <th>Team</th>
+              <th>Gender</th>
+            </tr>
+          </thead>
+          <tbody id="allRows"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/public/app.js"></script>
+  </body>
+</html>

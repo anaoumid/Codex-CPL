@@ -1,0 +1,15 @@
+{
+  "name": "golf-com-au-friends-score-extract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "node src/extract.js",
+    "pdf-app": "node src/server.js",
+    "test": "node test/rules.test.js"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.7.284",
+    "playwright": "^1.52.0"
+  }
+}
